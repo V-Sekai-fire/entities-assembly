@@ -250,8 +250,8 @@ try do
     # `stage/<release>` is the moving tag that names the build the release
     # holds. The prefix keeps it from colliding with the local branch name.
     # The newest published release is also written to the existing
-    # entities-zone branch `dev/latest-tag` (force: it is rebuilt every run),
-    # so a build can be checked out by name and not only by tag.
+    # entities-zone branch `dev/latest-tag` as a fast-forward (see
+    # Assembler.Publish), so a build can be checked out by name and not only by tag.
     Enum.each(published, fn release ->
       {stamp, 0} =
         System.cmd("git", ["log", "-1", "--format=%cd %H", "--date=format-local:%Y%m%d%H%M%S", "refs/heads/#{release}"],
@@ -266,8 +266,21 @@ try do
       run!.("git", ["tag", "-f", "stage/#{release}", sha])
       run!.("git", ["push", "--force", publish_remote, "refs/tags/stage/#{release}"])
       if release == List.last(published) do
-        run!.("git", ["push", "--force", publish_remote, "#{sha}:refs/heads/#{zone_branch}"])
-        IO.puts("Wrote #{zone_branch} to #{sha}.")
+        # The ruleset on zone_branch refuses a force push. Assembler.Publish pushes a
+        # merge of the current tip and this release, with this release's tree.
+        publish_cmd = [
+          "run",
+          "-e",
+          ~s|case Assembler.Publish.fast_forward("#{godot_path}", "#{publish_remote}", "#{zone_branch}", "#{sha}", | <>
+            ~s|message: "Publish #{release} #{tag_name}") do | <>
+            ~s|{:ok, action, out} -> IO.puts("#{zone_branch}: \#{action} \#{out}"); | <>
+            ~s|{:error, why} -> IO.puts(:stderr, why); System.halt(1) end|
+        ]
+
+        case System.cmd("mix", publish_cmd, cd: script_dir, stderr_to_stdout: true) do
+          {out, 0} -> IO.puts(String.trim(out))
+          {out, code} -> raise "publishing #{zone_branch} failed (exit #{code}): #{out}"
+        end
       end
 
       IO.puts("Pushed #{tag_name} and moved stage/#{release} to it.")
