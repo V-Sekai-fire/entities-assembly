@@ -35,7 +35,6 @@ merge r0-base remotes/v-sekai-fire/dev/resource-whitelist
 merge r0-base remotes/v-sekai-fire/dev/webgpu-rebase
 merge r0-base remotes/v-sekai-fire/dev/xatlas-true-rotation
 merge r0-base remotes/v-sekai-fire/dev/http3
-merge r0-base remotes/v-sekai-fire/dev/web-template-flake
 merge r0-base remotes/v-sekai-fire/dev/double-release
 
 stage r1-see r0-base
