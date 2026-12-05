@@ -14,6 +14,9 @@ defmodule Assembler.PublishTest do
 
     git(root, ["init", "-q", "--bare", remote])
     git(remote, ["config", "receive.denyNonFastForwards", "true"])
+    # A runner has no global identity, and one test commits in the remote itself.
+    git(remote, ["config", "user.email", "t@example.com"])
+    git(remote, ["config", "user.name", "t"])
     git(root, ["init", "-q", "-b", "base", repo])
     git(repo, ["config", "user.email", "t@example.com"])
     git(repo, ["config", "user.name", "t"])
