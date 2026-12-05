@@ -6,7 +6,6 @@ merge r0-base remotes/v-sekai-fire/dev/eigen
 merge r0-base remotes/v-sekai-fire/dev/d3d12-download-retry
 merge r0-base remotes/v-sekai-fire/dev/lint-cleanup
 merge r0-base remotes/v-sekai-fire/dev/ci-fixes
-merge r0-base remotes/v-sekai-fire/dev/double-release
 merge r0-base remotes/v-sekai-fire/dev/lint-config
 merge r0-base remotes/v-sekai-fire/dev/call-gui-input
 merge r0-base remotes/v-sekai-fire/dev/sqlite
@@ -37,6 +36,7 @@ merge r0-base remotes/v-sekai-fire/dev/webgpu-rebase
 merge r0-base remotes/v-sekai-fire/dev/xatlas-true-rotation
 merge r0-base remotes/v-sekai-fire/dev/http3
 merge r0-base remotes/v-sekai-fire/dev/web-template-flake
+merge r0-base remotes/v-sekai-fire/dev/double-release
 
 stage r1-see r0-base
 merge r1-see remotes/v-sekai-fire/dev/xr-grid
